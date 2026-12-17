@@ -46,7 +46,6 @@ import Tutorial from '../../components/Touturial';
 import {QueryErrorBoundary} from '../../components/ErrorBoundary';
 import FocusedStatusBar from '../../components/ui/FocusedStatusBar';
 import AppText from '../../components/ui/Text';
-import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 import {useM3Colors} from '../../theme/M3PaletteContext';
 import {useThemeBackdrop} from '../../theme/ThemeBackdropContext';
 import {isLightHex} from '../../theme/seeds';
@@ -385,50 +384,11 @@ const Home = ({}: Props) => {
     ],
   );
 
-  const androidHomeHeader = Platform.OS === 'android' && !isTV;
-
   const listHeader = useMemo(
     () => (
       <>
-        {androidHomeHeader && (
-          <View style={{paddingTop: top + 8, paddingHorizontal: 20, paddingBottom: 14}}>
-            <View style={{flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 16}}>
-              <View style={{flexDirection: 'row', alignItems: 'center', gap: 10}}>
-                <Pressable
-                  onPress={openDrawer}
-                  accessibilityRole="button"
-                  accessibilityLabel="Open navigation menu"
-                  style={{width: 42, height: 42, borderRadius: 15, alignItems: 'center', justifyContent: 'center', backgroundColor: 'rgba(18,185,120,0.13)', borderWidth: 1, borderColor: 'rgba(18,185,120,0.24)'}}>
-                  <MaterialCommunityIcons name="menu" size={25} color="#079B65" />
-                </Pressable>
-                <MaterialCommunityIcons name="play-box" size={34} color="#10B978" />
-                <AppText role="headlineSmall" style={{color: colors.onBackground, fontWeight: '800', letterSpacing: -0.7}}>Vega</AppText>
-                <View style={{backgroundColor: '#13C987', paddingHorizontal: 7, paddingVertical: 3, borderRadius: 7}}>
-                  <AppText role="labelSmall" style={{color: '#053B2A', fontWeight: '900'}}>PRO</AppText>
-                </View>
-              </View>
-              <Pressable
-                onPress={() => setSearchOpen(true)}
-                accessibilityRole="button"
-                accessibilityLabel="Search movies, series and anime"
-                style={{width: 42, height: 42, borderRadius: 21, alignItems: 'center', justifyContent: 'center', backgroundColor: 'rgba(255,255,255,0.62)', borderWidth: 1, borderColor: 'rgba(255,255,255,0.82)'}}>
-                <MaterialCommunityIcons name="magnify" size={25} color={colors.onBackground} />
-              </Pressable>
-            </View>
-            <Pressable
-              onPress={() => setSearchOpen(true)}
-              accessibilityRole="search"
-              accessibilityLabel="Search movies, series, anime"
-              style={{height: 52, borderRadius: 26, paddingHorizontal: 17, flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: 'rgba(255,255,255,0.78)', borderWidth: 1, borderColor: 'rgba(255,255,255,0.94)', shadowColor: '#16B982', shadowOpacity: 0.12, shadowRadius: 14, elevation: 3}}>
-              <MaterialCommunityIcons name="magnify" size={22} color="#176B50" />
-              <AppText role="bodyLarge" style={{color: '#45665B', flex: 1}}>Search movies, series, anime...</AppText>
-              <MaterialCommunityIcons name="tune-variant" size={20} color="#168C65" />
-            </Pressable>
-            <HomeProviderSearch searchActive={searchOpen} setSearchActive={setSearchOpen} />
-          </View>
-        )}
         <HeroOptimized
-          externalControls={pinned || androidHomeHeader}
+          externalControls={pinned}
           isDrawerOpen={isTV ? isDrawerOpen : drawerSceneActive}
           isVisible={heroVisible && !searchOpen}
           onOpenDrawer={openDrawer}
@@ -437,17 +397,13 @@ const Home = ({}: Props) => {
       </>
     ),
     [
-      androidHomeHeader,
-      colors.onBackground,
       drawerSceneActive,
       heroVisible,
       isDrawerOpen,
       openDrawer,
       pinned,
       searchOpen,
-      setSearchOpen,
       showContinueWatching,
-      top,
     ],
   );
 

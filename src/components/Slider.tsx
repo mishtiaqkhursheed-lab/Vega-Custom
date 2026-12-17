@@ -271,7 +271,7 @@ const Slider = ({
   return (
     <TVFocusGuide
       autoFocus={false}
-      style={{gap: 14, marginTop: 24, overflow: 'visible'}}>
+      style={{gap: 14, marginTop: 28, overflow: 'visible'}}>
       <View
         style={{
           alignItems: 'center',
@@ -286,9 +286,6 @@ const Slider = ({
             flex: 1,
             marginRight: 12,
             minWidth: 0,
-            paddingLeft: 11,
-            borderLeftWidth: 3,
-            borderLeftColor: '#12B978',
           }}
           numberOfLines={1}>
           {title}

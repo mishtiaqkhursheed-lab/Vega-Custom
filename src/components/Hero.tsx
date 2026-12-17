@@ -141,7 +141,7 @@ const extractHeroArtworkPalette = async (
   };
 };
 
-const HERO_HEIGHT = 360;
+const HERO_HEIGHT = 410;
 const HERO_CONTENT_BOTTOM = 22;
 const MIN_POSTER_HEIGHT = 110;
 
@@ -583,11 +583,6 @@ const Hero = memo(
           style={{
             backgroundColor: ambientBackdrop ? 'transparent' : fadeColor,
             height: HERO_HEIGHT,
-            marginHorizontal: Platform.OS === 'android' && !isTV ? 16 : 0,
-            marginTop: Platform.OS === 'android' && !isTV ? 2 : 0,
-            borderRadius: Platform.OS === 'android' && !isTV ? 26 : 0,
-            borderWidth: Platform.OS === 'android' && !isTV ? 1 : 0,
-            borderColor: 'rgba(25, 205, 143, 0.42)',
             overflow: 'hidden',
           }}>
           <Animated.View style={[{position: 'absolute', inset: 0}, dragStyle]}>
@@ -723,17 +718,17 @@ const Hero = memo(
               setContentHeight(event.nativeEvent.layout.height)
             }
             style={{
-              alignItems: Platform.OS === 'android' && !isTV ? 'flex-start' : 'center',
+              alignItems: 'center',
               bottom: HERO_CONTENT_BOTTOM,
-              left: Platform.OS === 'android' && !isTV ? 22 : 20,
+              left: 20,
               position: 'absolute',
-              right: Platform.OS === 'android' && !isTV ? 22 : 20,
+              right: 20,
             }}>
             {textReady ? (
               <Animated.View
                 key={hero?.link || 'empty'}
                 entering={FadeIn.duration(350)}
-                style={{alignItems: Platform.OS === 'android' && !isTV ? 'flex-start' : 'center', width: '100%'}}>
+                style={{alignItems: 'center', width: '100%'}}>
                 {heroData?.logo && !logoFailed ? (
                   <Image
                     source={{uri: heroData.logo}}
@@ -753,7 +748,7 @@ const Hero = memo(
                     style={{
                       color: isLight ? colors.onBackground : '#FFFFFF',
                       maxWidth: 300,
-                      textAlign: Platform.OS === 'android' && !isTV ? 'left' : 'center',
+                      textAlign: 'center',
                     }}>
                     {heroData?.title || hero?.title}
                   </AppText>
@@ -765,7 +760,7 @@ const Hero = memo(
                       flexDirection: 'row',
                       flexWrap: 'wrap',
                       gap: 8,
-                      justifyContent: Platform.OS === 'android' && !isTV ? 'flex-start' : 'center',
+                      justifyContent: 'center',
                       marginTop: posterLike ? 6 : 10,
                     }}>
                     {genres.map((genre: string) => (
@@ -815,7 +810,7 @@ const Hero = memo(
                 alignItems: 'center',
                 flexDirection: 'row',
                 gap: 12,
-                justifyContent: Platform.OS === 'android' && !isTV ? 'flex-start' : 'center',
+                justifyContent: 'center',
                 marginTop: posterLike ? 10 : 14,
                 width: '100%',
               }}>
@@ -950,8 +945,7 @@ const Hero = memo(
               accessibilityElementsHidden
               importantForAccessibility="no-hide-descendants"
               style={{
-                alignSelf: Platform.OS === 'android' && !isTV ? 'flex-end' : 'center',
-                right: Platform.OS === 'android' && !isTV ? 20 : undefined,
+                alignSelf: 'center',
                 bottom: 9,
                 flexDirection: 'row',
                 gap: 6,

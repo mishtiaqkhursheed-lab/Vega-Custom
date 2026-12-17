@@ -182,7 +182,7 @@ export class SettingsStorage {
 
   // Theme settings
   getPrimaryColor(): string {
-    return mainStorage.getString(SettingsKeys.PRIMARY_COLOR) || '#12B978';
+    return mainStorage.getString(SettingsKeys.PRIMARY_COLOR) || '#FFFFFF';
   }
 
   setPrimaryColor(color: string): void {
@@ -193,7 +193,7 @@ export class SettingsStorage {
     const mode = mainStorage.getString(SettingsKeys.THEME_MODE);
     return mode === 'system' || mode === 'light' || mode === 'dark'
       ? mode
-      : 'light';
+      : 'dark';
   }
 
   setThemeMode(mode: ThemeMode): void {
@@ -204,7 +204,7 @@ export class SettingsStorage {
     const value = mainStorage.getString(SettingsKeys.THEME_BACKGROUND);
     return isValidBackgroundPresetId(value)
       ? normalizeBaseBackgroundStyle(value)
-      : 'sage';
+      : 'default';
   }
 
   setBackgroundStyle(style: BackgroundPresetId): void {
@@ -228,10 +228,8 @@ export class SettingsStorage {
     if (isValidAmbientFluidMode(mode)) {
       return mode;
     }
-    const legacyBackground = mainStorage.getString(SettingsKeys.THEME_BACKGROUND);
-    if (!legacyBackground) return 'all';
     return resolveLegacyAmbientFluidMode(
-      legacyBackground,
+      mainStorage.getString(SettingsKeys.THEME_BACKGROUND),
       mainStorage.getBool(SettingsKeys.AMBIENT_FLUID_INFO_ONLY, false),
     );
   }
@@ -242,7 +240,7 @@ export class SettingsStorage {
   }
 
   isCustomTheme(): boolean {
-    return mainStorage.getBool(SettingsKeys.IS_CUSTOM_THEME, true);
+    return mainStorage.getBool(SettingsKeys.IS_CUSTOM_THEME);
   }
 
   setCustomTheme(isCustom: boolean): void {
