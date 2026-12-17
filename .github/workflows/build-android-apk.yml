@@ -1,0 +1,53 @@
+name: Build Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build-apk:
+    name: Build Vega Android APK
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build APK on Expo EAS
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+        run: |
+          if [ -z "$EXPO_TOKEN" ]; then
+            echo "Missing EXPO_TOKEN repository secret. Add an Expo access token in Settings > Secrets and variables > Actions."
+            exit 1
+          fi
+          npx eas-cli@latest build --platform android --profile preview --non-interactive --wait --json > eas-build.json
+
+      - name: Download APK from EAS
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+        run: |
+          mkdir -p artifacts
+          node -e 'const fs=require("fs"); const raw=JSON.parse(fs.readFileSync("eas-build.json","utf8")); const list=Array.isArray(raw)?raw:[raw]; const b=list.find(x=>String(x.platform||"").toLowerCase()==="android")||list[0]; const u=b?.artifacts?.buildUrl; if(!u) throw new Error("EAS did not return an APK buildUrl. Open the EAS build page linked in the previous step."); fs.writeFileSync("artifacts/apk-url.txt",u);'
+          curl -fL "$(cat artifacts/apk-url.txt)" -o artifacts/Vega-Android.apk
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Vega-Android-APK
+          path: artifacts/Vega-Android.apk
+          if-no-files-found: error
+          retention-days: 30
+

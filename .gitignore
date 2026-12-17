@@ -1,0 +1,39 @@
+# Dependencies
+node_modules/
+.npm/
+.yarn/
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Android secrets
+debug.keystore
+*.jks
+*.keystore
+*.p12
+*.pfx
+local.properties
+
+# Build outputs
+android/app/build/
+android/build/
+android/.gradle/
+build/
+dist/
+
+# Expo
+.expo/
+.expo-shared/
+
+# Logs
+*.log
+
+# Editors
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
